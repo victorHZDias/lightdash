@@ -1,22 +1,18 @@
 version: 2
 
-sources:
-  - name: public
-    database: transactional_db
-    schema: public
-    tables:
-      - name: deals_pipe
-        description: "Tabela de negócios do Pipedrive"
-        columns:
-          - name: value
-            meta:
-              dimension:
-                label: "Valor do Negócio"
-              metrics:
-                faturamento_total:
-                  type: sum
-                  label: "Faturamento Total"
-          - name: "[COM]_SE_-_SDR"
-            meta:
-              dimension:
-                label: "SDR Responsável"
+models:
+  - name: deals_pipe  # Deve ser o mesmo nome do arquivo .sql
+    description: "Tabela de negócios do Pipedrive"
+    columns:
+      - name: "value"
+        meta:
+          dimension:
+            label: "Valor do Negócio"
+          metrics:
+            faturamento_total:
+              type: sum
+              label: "Faturamento Total"
+      - name: "[COM]_SE_-_SDR"
+        meta:
+          dimension:
+            label: "SDR Responsável"
