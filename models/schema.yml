@@ -1,18 +1,91 @@
 version: 2
 
 models:
-  - name: deals_pipe  # Deve ser o mesmo nome do arquivo .sql
-    description: "Tabela de negócios do Pipedrive"
+  - name: deals_pipe
+    description: "Tabela completa do Funil de Vendas da Podium"
     columns:
-      - name: "value"
+      # --- FINANCEIRO E STATUS ---
+      - name: value
         meta:
           dimension:
             label: "Valor do Negócio"
           metrics:
             faturamento_total:
               type: sum
-              label: "Faturamento Total"
-      - name: "[COM]_SE_-_SDR"
+              label: "Faturamento Total (R$)"
+      - name: status
+        meta:
+          dimension:
+            label: "Status"
+      - name: title
+        meta:
+          dimension:
+            label: "Título"
+
+      # --- COLUNAS COM CARACTERES ESPECIAIS (PROTEGIDAS) ---
+      - name: '"[COM]_SE_-_SDR"'
         meta:
           dimension:
             label: "SDR Responsável"
+      - name: '"[COM]_SE_-_CLOSER"'
+        meta:
+          dimension:
+            label: "Closer Responsável"
+      - name: '"[IA]_TEMPERATURA"'
+        meta:
+          dimension:
+            label: "Temperatura (IA)"
+      - name: '"[IA]_QUALIDADE_LIGAÇÃO"'
+        meta:
+          dimension:
+            label: "Qualidade da Ligação (IA)"
+      - name: '"[IA]_DOR/PROBLEMA"'
+        meta:
+          dimension:
+            label: "Dor ou Problema"
+      - name: '"[COM]_Temperatura_do_lead"'
+        meta:
+          dimension:
+            label: "Temperatura (Comercial)"
+      - name: '"[COM]_Tem_Caixa_para_Investir_?"'
+        meta:
+          dimension:
+            label: "Possui Caixa?"
+      - name: '"[COM]_Qual_o_seu_faturamento_atual/mês?"'
+        meta:
+          dimension:
+            label: "Faturamento Mensal do Lead"
+      - name: '"[MKT]_UTM_Source"'
+        meta:
+          dimension:
+            label: "UTM Source"
+      - name: '"[MKT]_Página_de_Captura"'
+        meta:
+          dimension:
+            label: "Página de Captura"
+      - name: '"[AUTOMACAO]_Data/Hora_1º_ligação"'
+        meta:
+          dimension:
+            label: "Data/Hora 1ª Ligação"
+      
+      # --- OUTRAS COLUNAS (NOMES SIMPLES) ---
+      - name: won_time
+        meta:
+          dimension:
+            label: "Data de Fechamento"
+      - name: lost_reason
+        meta:
+          dimension:
+            label: "Motivo da Perda"
+      - name: STATUS_DE_REUNIÃO
+        meta:
+          dimension:
+            label: "Status da Reunião"
+      - name: DISC_IA
+        meta:
+          dimension:
+            label: "Perfil DISC"
+      - name: dt_br_deal
+        meta:
+          dimension:
+            label: "Data Criada (BR)"
