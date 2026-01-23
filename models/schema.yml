@@ -1,103 +1,22 @@
 version: 2
 
-models:
-  - name: deals_pipe
-    description: "Funil de Vendas - Dados consolidados do Pipedrive e Marketing"
-    columns:
-      # --- INFO BÁSICA ---
-      - name: title
-        meta:
-          dimension:
-            label: "Título do Negócio"
-      - name: status
-        meta:
-          dimension:
-            label: "Status (Aberto/Ganhado/Perdido)"
-      
-      # --- FINANCEIRO ---
-      - name: value
-        meta:
-          dimension:
-            label: "Valor do Negócio (R$)"
-            type: number
-      - name: currency
-        meta:
-          dimension:
-            label: "Moeda"
-
-      # --- TEMPOS E DATAS ---
-      - name: dt_br_deal
-        meta:
-          dimension:
-            label: "Data do Negócio (BR)"
-            type: date
-      - name: won_time
-        meta:
-          dimension:
-            label: "Data de Fechamento (Won)"
-            type: date
-      - name: lost_time
-        meta:
-          dimension:
-            label: "Data de Perda"
-            type: date
-
-      # --- COMERCIAL / SDR / CLOSER ---
-      - name: "[COM]_SE_-_SDR"
-        meta:
-          dimension:
-            label: "SDR Responsável"
-      - name: "[COM]_SE_-_CLOSER"
-        meta:
-          dimension:
-            label: "Closer Responsável"
-      - name: "[COM]_Temperatura_do_lead"
-        meta:
-          dimension:
-            label: "Temperatura (Comercial)"
-      - name: "STATUS_DE_REUNIÃO"
-        meta:
-          dimension:
-            label: "Status da Reunião"
-      - name: "[COM]_Qual_o_seu_faturamento_atual/mês?"
-        meta:
-          dimension:
-            label: "Faturamento Atual do Lead"
-
-      # --- INTELIGÊNCIA ARTIFICIAL ---
-      - name: "[IA]_TEMPERATURA"
-        meta:
-          dimension:
-            label: "Temperatura (IA)"
-      - name: "[IA]_QUALIDADE_LIGAÇÃO"
-        meta:
-          dimension:
-            label: "Qualidade da Ligação (IA)"
-      - name: "[IA]_DOR/PROBLEMA"
-        meta:
-          dimension:
-            label: "Dor/Problema Identificado"
-      - name: "DISC_IA"
-        meta:
-          dimension:
-            label: "Perfil DISC (IA)"
-
-      # --- MARKETING / UTMs ---
-      - name: "[MKT]_UTM_Source"
-        meta:
-          dimension:
-            label: "Origem (UTM Source)"
-      - name: "[MKT]_Página_de_Captura"
-        meta:
-          dimension:
-            label: "Página de Captura"
-      - name: "[MKT]_META_ADS_Campanha"
-        meta:
-          dimension:
-            label: "Campanha (Meta Ads)"
-
-      # --- MOTIVO DE PERDA ---
-      - name: lost_reason
-        meta:
-          dimension:
-            label: "Motivo da Perda"
+sources:
+  - name: public
+    database: transactional_db
+    schema: public
+    tables:
+      - name: deals_pipe
+        description: "Tabela de negócios do Pipedrive"
+        columns:
+          - name: value
+            meta:
+              dimension:
+                label: "Valor do Negócio"
+              metrics:
+                faturamento_total:
+                  type: sum
+                  label: "Faturamento Total"
+          - name: "[COM]_SE_-_SDR"
+            meta:
+              dimension:
+                label: "SDR Responsável"
