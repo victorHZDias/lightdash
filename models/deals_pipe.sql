@@ -1,1 +1,3 @@
-SELECT * FROM public.deals_pipe
+-- models/deals_pipe.sql
+SELECT 
+    * FROM public.deals_pipe

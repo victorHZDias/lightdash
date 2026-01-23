@@ -2,90 +2,92 @@ version: 2
 
 models:
   - name: deals_pipe
-    description: "Tabela completa do Funil de Vendas da Podium"
+    description: "Funil de Vendas da Podium - Dados Limpos"
     columns:
-      # --- FINANCEIRO E STATUS ---
-      - name: value
-        meta:
-          dimension:
-            label: "Valor do Negócio"
-          metrics:
-            faturamento_total:
-              type: sum
-              label: "Faturamento Total (R$)"
-      - name: status
-        meta:
-          dimension:
-            label: "Status"
+      # --- IDENTIFICAÇÃO E STATUS ---
       - name: title
         meta:
           dimension:
-            label: "Título"
-
-      # --- COLUNAS COM CARACTERES ESPECIAIS (PROTEGIDAS) ---
-      - name: '"[COM]_SE_-_SDR"'
+            label: "Título do Negócio"
+      - name: status
         meta:
           dimension:
-            label: "SDR Responsável"
-      - name: '"[COM]_SE_-_CLOSER"'
-        meta:
-          dimension:
-            label: "Closer Responsável"
-      - name: '"[IA]_TEMPERATURA"'
-        meta:
-          dimension:
-            label: "Temperatura (IA)"
-      - name: '"[IA]_QUALIDADE_LIGAÇÃO"'
-        meta:
-          dimension:
-            label: "Qualidade da Ligação (IA)"
-      - name: '"[IA]_DOR/PROBLEMA"'
-        meta:
-          dimension:
-            label: "Dor ou Problema"
-      - name: '"[COM]_Temperatura_do_lead"'
-        meta:
-          dimension:
-            label: "Temperatura (Comercial)"
-      - name: '"[COM]_Tem_Caixa_para_Investir_?"'
-        meta:
-          dimension:
-            label: "Possui Caixa?"
-      - name: '"[COM]_Qual_o_seu_faturamento_atual/mês?"'
-        meta:
-          dimension:
-            label: "Faturamento Mensal do Lead"
-      - name: '"[MKT]_UTM_Source"'
-        meta:
-          dimension:
-            label: "UTM Source"
-      - name: '"[MKT]_Página_de_Captura"'
-        meta:
-          dimension:
-            label: "Página de Captura"
-      - name: '"[AUTOMACAO]_Data/Hora_1º_ligação"'
-        meta:
-          dimension:
-            label: "Data/Hora 1ª Ligação"
-      
-      # --- OUTRAS COLUNAS (NOMES SIMPLES) ---
-      - name: won_time
-        meta:
-          dimension:
-            label: "Data de Fechamento"
+            label: "Status do Deal"
       - name: lost_reason
         meta:
           dimension:
             label: "Motivo da Perda"
+
+      # --- FINANCEIRO ---
+      - name: value
+        meta:
+          dimension:
+            label: "Valor (R$)"
+          metrics:
+            total_revenue:
+              type: sum
+              label: "Faturamento Total"
+            average_deal_value:
+              type: average
+              label: "Ticket Médio"
+
+      # --- COMERCIAL (SDR & CLOSER) ---
+      - name: com_sdr
+        meta:
+          dimension:
+            label: "SDR Responsável"
+      - name: com_closer
+        meta:
+          dimension:
+            label: "Closer Responsável"
+      - name: com_temperatura_lead
+        meta:
+          dimension:
+            label: "Temperatura (Comercial)"
       - name: STATUS_DE_REUNIÃO
         meta:
           dimension:
             label: "Status da Reunião"
+
+      # --- INTELIGÊNCIA ARTIFICIAL ---
+      - name: ia_temperatura
+        meta:
+          dimension:
+            label: "Temperatura (IA)"
+      - name: ia_qualidade_ligacao
+        meta:
+          dimension:
+            label: "Qualidade da Ligação (IA)"
+      - name: ia_dor_problema
+        meta:
+          dimension:
+            label: "Dor/Problema Identificado"
       - name: DISC_IA
         meta:
           dimension:
             label: "Perfil DISC"
+
+      # --- MARKETING ---
+      - name: mkt_utm_source
+        meta:
+          dimension:
+            label: "Origem (UTM Source)"
+      - name: mkt_pagina_captura
+        meta:
+          dimension:
+            label: "Página de Captura"
+      - name: mkt_meta_campanha
+        meta:
+          dimension:
+            label: "Campanha Meta Ads"
+
+      # --- DATAS ---
       - name: dt_br_deal
         meta:
           dimension:
-            label: "Data Criada (BR)"
+            label: "Data de Criação"
+            type: timestamp
+      - name: auto_data_primeira_ligacao
+        meta:
+          dimension:
+            label: "Data 1ª Ligação (Automação)"
