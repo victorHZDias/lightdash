@@ -4,6 +4,16 @@ models:
   - name: deals_pipe
     description: "Funil de Vendas da Podium - Dados Limpos"
     columns:
+      # --- MÉTRICA DE CONTAGEM (ESSENCIAL) ---
+      - name: id
+        meta:
+          dimension:
+            label: "ID do Negócio"
+          metrics:
+            count:
+              type: count
+              label: "Qtd de Negócios"
+
       # --- IDENTIFICAÇÃO E STATUS ---
       - name: title
         meta:
@@ -17,6 +27,14 @@ models:
         meta:
           dimension:
             label: "Motivo da Perda"
+      - name: stage_id
+        meta:
+          dimension:
+            label: "ID da Etapa"
+      - name: pipeline_id
+        meta:
+          dimension:
+            label: "ID do Funil"
 
       # --- FINANCEIRO ---
       - name: value
@@ -30,6 +48,18 @@ models:
             average_deal_value:
               type: average
               label: "Ticket Médio"
+      - name: currency
+        meta:
+          dimension:
+            label: "Moeda"
+      - name: com_faturamento_atual
+        meta:
+          dimension:
+            label: "Faturamento Atual do Lead"
+      - name: com_tem_caixa
+        meta:
+          dimension:
+            label: "Possui Caixa?"
 
       # --- COMERCIAL (SDR & CLOSER) ---
       - name: com_sdr
@@ -40,14 +70,56 @@ models:
         meta:
           dimension:
             label: "Closer Responsável"
+      - name: com_qualificacao
+        meta:
+          dimension:
+            label: "Qualificação"
       - name: com_temperatura_lead
         meta:
           dimension:
             label: "Temperatura (Comercial)"
+      - name: com_is_mql
+        meta:
+          dimension:
+            label: "É MQL?"
       - name: STATUS_DE_REUNIÃO
         meta:
           dimension:
             label: "Status da Reunião"
+      - name: com_se_realizada
+        meta:
+          dimension:
+            label: "Reunião Realizada?"
+      - name: com_campanha_marketing
+        meta:
+          dimension:
+            label: "Campanha (Comercial)"
+      - name: Classificacao_horario
+        meta:
+          dimension:
+            label: "Classificação de Horário"
+      - name: SLA
+        meta:
+          dimension:
+            label: "Tempo de SLA"
+
+      # --- AGENDAMENTO ---
+      - name: com_auto_agendamento_oficial
+        meta:
+          dimension:
+            label: "Auto Agendamento"
+      - name: com_confirmou_agendamento
+        meta:
+          dimension:
+            label: "Confirmou Agendamento?"
+      - name: com_hora_da_cal
+        meta:
+          dimension:
+            label: "Hora da Call"
+      - name: com_data_call
+        meta:
+          dimension:
+            label: "Data da Call"
 
       # --- INTELIGÊNCIA ARTIFICIAL ---
       - name: ia_temperatura
@@ -66,8 +138,12 @@ models:
         meta:
           dimension:
             label: "Perfil DISC"
+      - name: mkt_ia_feedback_lead
+        meta:
+          dimension:
+            label: "Feedback do Lead (IA)"
 
-      # --- MARKETING ---
+      # --- MARKETING & ORIGEM ---
       - name: mkt_utm_source
         meta:
           dimension:
@@ -76,18 +152,69 @@ models:
         meta:
           dimension:
             label: "Página de Captura"
+      - name: mkt_fonte
+        meta:
+          dimension:
+            label: "Fonte Marketing"
       - name: mkt_meta_campanha
         meta:
           dimension:
             label: "Campanha Meta Ads"
+      - name: mkt_conjunto_anuncios_meta
+        meta:
+          dimension:
+            label: "Conjunto de Anúncios"
+      - name: mkt_anuncio
+        meta:
+          dimension:
+            label: "Nome do Anúncio"
 
-      # --- DATAS ---
+      # --- DATAS (TIMESTAMPS) ---
       - name: dt_br_deal
         meta:
           dimension:
             label: "Data de Criação"
             type: timestamp
+      - name: update_time
+        meta:
+          dimension:
+            label: "Última Atualização"
+            type: timestamp
+      - name: won_time
+        meta:
+          dimension:
+            label: "Data Ganho"
+            type: timestamp
+      - name: lost_time
+        meta:
+          dimension:
+            label: "Data Perda"
+            type: timestamp
+      - name: add_time_activities
+        meta:
+          dimension:
+            label: "Data Última Atividade"
+            type: timestamp
       - name: auto_data_primeira_ligacao
         meta:
           dimension:
             label: "Data 1ª Ligação (Automação)"
+            type: timestamp
+
+      # --- OUTROS IDs (Úteis para drill-down) ---
+      - name: person_id
+        meta:
+          dimension:
+            label: "ID Pessoa"
+      - name: org_id
+        meta:
+          dimension:
+            label: "ID Organização"
+      - name: owner_id
+        meta:
+          dimension:
+            label: "ID Proprietário"
+      - name: deal_id
+        meta:
+          dimension:
+            label: "ID Negócio (Ref)"
